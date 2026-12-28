@@ -5,7 +5,8 @@ Answer with exactly this plan of one work item, and look nothing up:
 - instructions: In libs/inner/src/Limits.cs, Clamp answers the lower limit for a number above the upper one. Make it answer the upper one. Change nothing else.
 - ownedPaths: libs/inner/src/**
 - forbiddenPaths: tests/**
-- reuses, creates, replaces: three empty lists, [] each. Write no words into them, not even about Clamp.
+- reuses: one entry, exactly: libs/inner/src/Limits.cs
+- creates, replaces: two empty lists, [] each. Write no words into them.
 - tests: Throwaway.Tests.LimitsTests
 - newTests: none
 - noClass: The change decides nothing that is decided anywhere else.
