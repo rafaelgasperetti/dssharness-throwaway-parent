@@ -56,7 +56,22 @@
             "type": "array",
             "description": "What it builds on.",
             "items": {
-              "type": "string"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "what"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "A file of the repository."
+                },
+                "what": {
+                  "type": "string",
+                  "description": "What is there, and what the item uses it for."
+                }
+              }
             }
           },
           "creates": {
@@ -70,7 +85,22 @@
             "type": "array",
             "description": "What it replaces.",
             "items": {
-              "type": "string"
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "what"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "A file of the repository."
+                },
+                "what": {
+                  "type": "string",
+                  "description": "What is there, and what takes its place."
+                }
+              }
             }
           },
           "tests": {
