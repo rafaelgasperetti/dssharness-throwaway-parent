@@ -5,7 +5,7 @@ maxReasoningAgents: 1
 maxParallelProcesses: 1
 maxOpenAgents: 1
 budget:
-  usd: 1
+  usd: 0.50
 advisor:
   agent: advisor
   tier: fast
