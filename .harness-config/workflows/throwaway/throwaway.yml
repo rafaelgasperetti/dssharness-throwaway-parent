@@ -1,0 +1,107 @@
+# One small mend inside a submodule, from a plan to two pull requests: the live check of a tool. No part of it is for any other use.
+name: throwaway
+description: Mends one fault inside the submodule libs/inner and opens a pull request in each repository.
+maxReasoningAgents: 1
+maxParallelProcesses: 1
+maxOpenAgents: 1
+budget:
+  usd: 1
+advisor:
+  agent: advisor
+  tier: fast
+  effort: low
+  prompt: prompts/recommend.md
+reporter:
+  agent: reporter
+  tier: fast
+  effort: low
+  statusPrompt: prompts/status.md
+  askPrompt: prompts/ask.md
+steps:
+  - name: orient
+    type: orient
+  - name: plan
+    type: reason
+    agent: planner
+    tier: fast
+    effort: low
+    access: read
+    dependsOn: [orient]
+    onFailure: pause
+    prompt: prompts/plan.md
+    outputs: schemas/plan.schema.json
+  # A: a person who may not push to the submodule's repository is asked here, before anything is built.
+  - name: check
+    type: validate-plan
+    items: 'plan.items'
+    dependsOn: [plan]
+  - name: approval
+    type: pause
+    person: true
+    dependsOn: [check]
+    question: |-
+      The plan's check found: {check.problems}
+      Answer approve to have it built.
+    options: [approve]
+    approves: [approve]
+    submodules: 'check.submodules'
+  - name: items
+    forEach: 'check.items'
+    dependsOn: [approval]
+    when: 'check.ok'
+    steps:
+      - name: item-agent
+        type: create-agent
+        agent: builder
+      - name: build-it
+        type: reason
+        agent: builder
+        tier: balanced
+        effort: low
+        access: write
+        in: item-agent
+        writes: 'item.ownedPaths'
+        dependsOn: [item-agent]
+        onFailure: pause
+        prompt: prompts/build.md
+        outputs: schemas/build.schema.json
+      - name: verify
+        type: test
+        in: item-agent
+        filter: 'item.tests'
+        dependsOn: [build-it]
+      - name: fold
+        type: fold
+        of: item-agent
+        within: 'item.ownedPaths'
+        dependsOn: [verify]
+      - name: checkpoint
+        type: commit
+        message: '{item.title}'
+        dependsOn: [fold]
+      - name: review
+        type: reason
+        agent: reviewer
+        tier: balanced
+        effort: low
+        access: read
+        dependsOn: [checkpoint]
+        onFailure: pause
+        prompt: prompts/review.md
+        outputs: schemas/review.schema.json
+  - name: push
+    type: push
+    dependsOn: [items]
+    when: 'check.ok'
+  - name: pr
+    type: pull-request
+    dependsOn: [push]
+    when: 'check.ok'
+    title: Keep a number at its upper limit
+    body: prompts/pr-body.md
+  - name: checks
+    type: ci-wait
+    dependsOn: [pr]
+    when: 'check.ok'
+    waitMinutes: 20
+    failOn: never

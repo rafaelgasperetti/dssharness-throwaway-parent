@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findings",
+    "diff"
+  ],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "description": "What is wrong; empty where nothing is.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diff": {
+      "type": "string",
+      "description": "The line taken out and the line put in."
+    }
+  }
+}

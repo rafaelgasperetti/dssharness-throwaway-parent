@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "The work items.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "title",
+          "instructions",
+          "ownedPaths",
+          "forbiddenPaths",
+          "reuses",
+          "creates",
+          "replaces",
+          "tests",
+          "newTests",
+          "noClass",
+          "done"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The item's name."
+          },
+          "title": {
+            "type": "string",
+            "description": "Its title."
+          },
+          "instructions": {
+            "type": "string",
+            "description": "What to do."
+          },
+          "ownedPaths": {
+            "type": "array",
+            "description": "The paths it may write.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbiddenPaths": {
+            "type": "array",
+            "description": "The paths it must not touch.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reuses": {
+            "type": "array",
+            "description": "What it builds on.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "creates": {
+            "type": "array",
+            "description": "What it makes new.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replaces": {
+            "type": "array",
+            "description": "What it replaces.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tests": {
+            "type": "array",
+            "description": "The tests its change affects.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "newTests": {
+            "type": "array",
+            "description": "Those it has still to write.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "noClass": {
+            "type": "string",
+            "description": "Why it decides nothing."
+          },
+          "done": {
+            "type": "string",
+            "description": "What holds when it is done."
+          }
+        }
+      }
+    }
+  }
+}

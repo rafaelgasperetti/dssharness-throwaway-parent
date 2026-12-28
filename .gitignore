@@ -1,0 +1,35 @@
+bin/
+obj/
+
+# >>> dss-harness managed block >>>
+/.harness-config/lock.json
+/.harness-config/synced-copy.json
+/.harness-config/runs
+/.harness-config/sync-pieces
+/.worktrees/*
+!/.worktrees/.gitkeep
+/.orchestrators/*
+!/.orchestrators/.gitkeep
+/.m/*
+!/.m/.gitkeep
+/.legs/*
+!/.legs/.gitkeep
+/.side-tasks/*
+!/.side-tasks/.gitkeep
+/.downloads/*
+!/.downloads/.gitkeep
+/build/x86_64-*
+/build/.x86_64-*
+/.harness-config/sshItems/*
+!/.harness-config/sshItems/.gitkeep
+/.harness-config/wslDistros/*
+!/.harness-config/wslDistros/.gitkeep
+/.harness-config/runner/.env/*
+!/.harness-config/runner/.env/.gitkeep
+/.harness-config/runner/.secrets/*
+!/.harness-config/runner/.secrets/.gitkeep
+/.harness-config/workflows/.env/*
+!/.harness-config/workflows/.env/.gitkeep
+/.harness-config/runner/actions/**/build/
+/.harness-config/runner/actions/**/artifacts/
+# <<< dss-harness managed block <<<

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="libs/inner/src/Throwaway.Inner.csproj" />
+  <Project Path="tests/Throwaway.Tests.csproj" />
+</Solution>
